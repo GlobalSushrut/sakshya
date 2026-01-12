@@ -1,0 +1,34 @@
+[package]
+name = "platform-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+ulid = { workspace = true }
+blake3 = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+zip = { workspace = true }
+
+# Platform types
+platform-types = { path = "../platform-types" }
+
+# Reuse kernel for verification and export handling
+sakshya-types = { path = "../sakshya-types" }
+sakshya-kernel = { path = "../sakshya-kernel" }
+
+# Database
+rusqlite = { workspace = true }
+
+# Async database (for cloud services)
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "chrono", "uuid"], optional = true }
+
+[features]
+default = []
+postgres = ["sqlx"]

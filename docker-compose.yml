@@ -1,0 +1,37 @@
+version: "3.3"
+
+services:
+  kernel-api:
+    build:
+      context: .
+      dockerfile: services/kernel-api/Dockerfile
+    ports:
+      - "3006:3006"
+    environment:
+      KERNEL_API_BIND_ADDR: "0.0.0.0:3006"
+      SAKSHYA_DB_PATH: "/data/sakshya.db"
+      SAKSHYA_OBJECTS_PATH: "/data/objects"
+      SAKSHYA_EXPORTS_PATH: "/data/exports"
+      RUST_LOG: "${RUST_LOG:-kernel_api=debug,tower_http=debug}"
+      SAKSHYA_TENANT: "${SAKSHYA_TENANT:-}"
+      SAKSHYA_ACTOR: "${SAKSHYA_ACTOR:-}"
+      SAKSHYA_DEVICE: "${SAKSHYA_DEVICE:-}"
+    volumes:
+      - ./runtime:/data
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_KERNEL_API_URL: "${NEXT_PUBLIC_KERNEL_API_URL:-http://localhost:3006}"
+        NEXT_PUBLIC_DISABLE_AUTH: "${NEXT_PUBLIC_DISABLE_AUTH:-0}"
+        NEXT_PUBLIC_DEMO_MODE: "${NEXT_PUBLIC_DEMO_MODE:-0}"
+    environment:
+      NEXT_PUBLIC_KERNEL_API_URL: "${NEXT_PUBLIC_KERNEL_API_URL:-http://localhost:3006}"
+      NEXT_PUBLIC_DISABLE_AUTH: "${NEXT_PUBLIC_DISABLE_AUTH:-0}"
+      NEXT_PUBLIC_DEMO_MODE: "${NEXT_PUBLIC_DEMO_MODE:-0}"
+    ports:
+      - "${UI_PORT:-3001}:3000"
+    depends_on:
+      - kernel-api

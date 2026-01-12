@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = [
+    # OSS Kernel
+    "crates/sakshya-types",
+    "crates/sakshya-kernel",
+    "crates/sakshya-cli",
+    
+    # Platform (Paid Cloud Components)
+    "crates/platform-types",
+    "crates/platform-core",
+    "crates/platform-workers",
+    "crates/platform-workflows",
+    "crates/platform-memory",
+    "crates/platform-agents",
+    
+    # Services (HTTP APIs)
+    "services/control-plane-api",
+    "services/job-api",
+    "services/workflow-api",
+    "services/memory-api",
+    "services/agents-api",
+    "services/kernel-api",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/example/sakshya"
+
+[workspace.dependencies]
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Crypto
+blake3 = "1"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand = "0.8"
+hex = "0.4"
+
+# IDs and time
+ulid = { version = "1", features = ["serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Database
+rusqlite = { version = "0.32", features = ["bundled", "blob"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Async (minimal, for future use)
+tokio = { version = "1", features = ["rt", "macros"] }
+
+# Archive/Export
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Testing
+tempfile = "3"

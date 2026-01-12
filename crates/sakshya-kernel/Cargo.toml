@@ -1,0 +1,22 @@
+[package]
+name = "sakshya-kernel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sakshya-types = { path = "../sakshya-types" }
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+ed25519-dalek.workspace = true
+rusqlite.workspace = true
+ulid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+zip.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

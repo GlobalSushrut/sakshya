@@ -1,0 +1,42 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Local tooling
+.windsurfrules
+.superdesign/
+
+# Rust
+/target/
+**/target/
+
+# Node / Next.js
+ui/node_modules/
+ui/.next/
+ui/out/
+ui/.turbo/
+ui/.vercel/
+
+# Runtime data (local kernel state)
+runtime/
+objects/
+exports/
+
+# Internal cleanup backups
+archive/ui_git_backup/
+
+# Local databases
+sakshya.db
+sakshya.db-*
+*.db
+*.db-*
+
+# Test artifacts
+test_objects/
+test_sakshya.db
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

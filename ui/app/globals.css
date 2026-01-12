@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark Mode Default (Cyber-Boring) */
+  --bg: #0F1216;         /* Extremely dark grey, almost black */
+  --surface-1: #161A20;  /* Panel backgrounds */
+  --surface-2: #1E232B;  /* Input/Card backgrounds */
+  --border: #2C323C;     /* Subtle borders */
+
+  --text: #E6E8EB;       /* Primary text (high readability) */
+  --text-2: #A9AFB7;     /* Secondary text (labels) */
+  --text-3: #7B828C;     /* Tertiary text (placeholders, disabled) */
+
+  /* Accents: STRICTLY FUNCTIONAL */
+  --ok: #4DA3A1;         /* Teal: Verified, Safe, Completed */
+  --warn: #C9A24D;       /* Gold: Warning, Pending, Unverified */
+  --error: #A14D4D;      /* Red: Danger, Error, Broken Chain */
+  --action: #4C6FAF;     /* Blue: Primary Actions, Selection */
+
+  /* Radius */
+  --radius: 4px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-error: var(--error);
+  --color-action: var(--action);
+
+  --radius-sm: var(--radius);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling for that "technical" feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border: 2px solid var(--bg);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+}

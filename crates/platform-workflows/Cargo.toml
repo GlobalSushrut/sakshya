@@ -1,0 +1,24 @@
+[package]
+name = "platform-workflows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+ulid = { workspace = true }
+blake3 = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+# Platform dependencies
+platform-types = { path = "../platform-types" }
+platform-core = { path = "../platform-core" }
+platform-workers = { path = "../platform-workers" }
+
+# Kernel types
+sakshya-types = { path = "../sakshya-types" }

@@ -1,0 +1,34 @@
+[package]
+name = "job-api"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+# Web framework
+axum = { version = "0.8", features = ["macros"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Platform crates
+platform-types = { path = "../../crates/platform-types" }
+platform-core = { path = "../../crates/platform-core" }
+platform-workers = { path = "../../crates/platform-workers" }
+
+# Kernel types
+sakshya-types = { path = "../../crates/sakshya-types" }
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+ulid = { version = "1", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

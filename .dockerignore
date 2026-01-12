@@ -1,0 +1,15 @@
+target
+ui
+runtime
+node_modules
+**/node_modules
+**/.next
+**/out
+exports
+objects
+sakshya.db
+sakshya.db-*
+test_sakshya.db
+test_sakshya.db-*
+.git
+.superdesign
